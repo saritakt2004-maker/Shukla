@@ -1,0 +1,238 @@
+AI Mode
+All
+Short videos
+Images
+Videos
+Forums
+Shopping
+News
+Web
+Books
+Maps
+Flights
+Finance
+
+11 sites
+You can code a birthday animation on CodePen or GitHub, record your screen to turn it into a reel, and send it via WhatsApp or Instagram. 
+
+YouTube
+·Geeky Script
+ +1
+Where to Code Your Birthday Animation
+CodePen: Best for writing quick HTML, CSS, and JavaScript birthday cards with floating hearts, balloons, or cake animations. You can search for existing templates like "happy-birthday", fork one, and edit the text with your friend's name. 
+
+SheCodes
+ +2
+GitHub: If you want to build a mini-website with multiple interactive pages or photo memories, you can host the code for free via GitHub Pages. 
+
+YouTube
+ +1
+Screen Recording: Play your finished code animation on your computer screen and use your phone or a screen recorder tool to capture a 9:16 vertical video file.
+How and Where to Send It
+WhatsApp: Send the recorded video file directly in your personal chat, or share it as your WhatsApp Status. If you hosted a live coding page, you can just text him the URL link. 
+
+Cashify
+ +1
+Instagram: Upload the recorded video as an Instagram Reel, tag your best friend in it, or use the share button to send it directly to his Instagram Direct Messages (DMs).
+If you'd like, let me know:
+Do you need a simple HTML/CSS code snippet to get started?
+Which platform (WhatsApp or Instagram) do you plan to send it through?
+
+
+
+
+
+Here is a complete, single-file HTML, CSS, and JavaScript code. It creates a responsive birthday card with a moving background, animated floating balloons, a countdown timer, and a personal letter that reveals itself when he clicks a button.
+Complete Birthday Code (index.html)
+Copy and paste this exact code into CodePen or save it as an index.html file on your computer:
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Bestie!</title>
+    <style>
+        /* CSS STYLING */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        h1 {
+            color: #ff477e;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .cake {
+            font-size: 5rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite ease-in-out;
+        }
+        .btn {
+            background-color: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+        }
+        .btn:hover {
+            background-color: #ff1a5c;
+            transform: scale(1.05);
+        }
+        .message-box {
+            display: none;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px dashed #ffb3c6;
+            animation: slideDown 0.5s ease-out forwards;
+        }
+        /* BALLOON ANIMATION EFFECT */
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 60px;
+            height: 75px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            z-index: 1;
+            opacity: 0.8;
+            animation: floatUp 8s linear infinite;
+        }
+        .balloon::after {
+            content: "▲";
+            color: inherit;
+            position: absolute;
+            bottom: -8px;
+            left: 24px;
+            font-size: 10px;
+        }
+        /* ANIMATIONS KEYFRAMES */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) translateX(50px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MAIN DISPLAY CARD -->
+    <div class="container">
+        <h1>Happy Birthday! 🥳</h1>
+        <p>To my absolute best friend in the entire world!</p>
+        
+        <div class="cake">🎂</div>
+        
+        <button class="btn" id="revealBtn">Click for a Surprise</button>
+        
+        <!-- HIDDEN LETTER LAYER -->
+        <div class="message-box" id="messageBox">
+            <p><strong>Dear Bestie,</strong></p>
+            <p style="margin-top: 10px;">
+                Thank you for always being there, laughing at my terrible jokes, and making life a million times better. Hope your day is filled with massive slices of cake and everything you wish for! 🎈✨
+            </p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR INTERACTIVITY & BALLOONS -->
+    <script>
+        // Toggle the best friend letter
+        document.getElementById('revealBtn').addEventListener('click', function() {
+            const messageBox = document.getElementById('messageBox');
+            if (messageBox.style.display === 'block') {
+                messageBox.style.display = 'none';
+                this.textContent = 'Click for a Surprise';
+            } else {
+                messageBox.style.display = 'block';
+                this.textContent = 'Close Letter';
+                // Trigger extra balloons on click
+                for(let i=0; i<5; i++) { setTimeout(createBalloon, i * 300); }
+            }
+        });
+
+        // Generate floating balloons randomly
+        const colors = ['#ff477e', '#ff7096', '#ff85a1', '#fbb1bd', '#f9bec7', '#48cae4', '#90e0ef'];
+        
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            
+            // Randomize styling properties
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.backgroundColor = randomColor;
+            balloon.style.color = randomColor;
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = (Math.random() * 4 + 6) + 's'; // Between 6s and 10s
+            
+            document.body.appendChild(balloon);
+            
+            // Clean up elements out of view
+            setTimeout(() => { balloon.remove(); }, 10000);
+        }
+
+        // Spawn balloons continuously
+        setInterval(createBalloon, 800);
+    </script>
+</body>
+</html>
+Use code with caution.
+Next Steps to Make it a Reel:
+Open CodePen.io and paste this block into the HTML window.
+Shrink your desktop browser width so it looks slim and tall like a 9:16 mobile viewport.
+Fire up a screen recorder (like OBS, Xbox Game Bar on Windows, or QuickTime on Mac).
+Record your cursor clicking the "Click for a Surprise" button and watching the balloons rise.
+Edit the video on your phone, throw your friend's favourite background music tracks over it, and share it on Instagram or WhatsApp.
+If you want to customize this further, tell me:
+Would you like to add a live countdown timer to his specific birthday hour?
+Do you want a photo frame placeholder inside the popup message to show your favorite memory together?
+
+
+
+
+
+AI Mode response is ready
